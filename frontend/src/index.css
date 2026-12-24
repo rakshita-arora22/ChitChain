@@ -1,0 +1,132 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "tailwindcss";
+
+/*
+ * ChitChain design tokens. Components use these through Tailwind classes
+ * (bg-surface, text-muted, border-line, text-primary ...) or var(--color-*).
+ * No hex values live in components.
+ */
+@theme {
+  --color-bg: #10111b;
+  --color-bg-deep: #0b0c14;
+  --color-surface: #1b1c2b;
+  --color-surface-2: #222336;
+  --color-surface-3: #2a2b40;
+  --color-line: #2c2d43;
+  --color-line-strong: #3a3b55;
+
+  --color-text: #ededf6;
+  --color-muted: #a2a4bf;
+  --color-subtle: #8a8cab; /* >= 4.5:1 on bg and surface */
+
+  --color-primary: #9875ff;
+  --color-primary-strong: #7350ea; /* white text on it: 5.2:1 */
+  --color-primary-deep: #6a45e0;
+  --color-primary-soft: #b9a5ff;
+  --color-success: #42d6bb;
+  --color-warning: #ffb85c;
+  --color-danger: #ff6b81;
+  --color-info: #6cb4ff;
+
+  /* Chart series (validated with the dataviz skill's checker on #1B1C2B:
+     lightness band, chroma, CVD and normal-vision separation, contrast).
+     Fixed order; status colours (success/warning/danger) are never series. */
+  --color-viz-1: #9875ff;
+  --color-viz-2: #23a68d;
+  --color-viz-3: #3f8fe8;
+  --color-viz-4: #c98a2a;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.125rem; /* 18px */
+  --radius-control: 0.875rem; /* 14px */
+
+  --shadow-card: inset 0 1px 0 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --shadow-raised: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 2px 4px rgb(0 0 0 / 0.35), 0 24px 48px -20px rgb(0 0 0 / 0.7);
+  --shadow-glow: 0 0 0 1px rgb(152 117 255 / 0.35), 0 10px 30px -12px rgb(152 117 255 / 0.55);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+  }
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+    min-height: 100dvh;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: rgb(152 117 255 / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* Scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@layer utilities {
+  /* All money is set in Space Grotesk with tabular figures. */
+  .num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  .ambient {
+    background:
+      radial-gradient(60rem 30rem at 15% -10%, rgb(152 117 255 / 0.12), transparent 60%),
+      radial-gradient(50rem 26rem at 100% 0%, rgb(66 214 187 / 0.06), transparent 60%),
+      var(--color-bg);
+  }
+  .glass {
+    background: rgb(27 28 43 / 0.72);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+  .hairline {
+    border: 1px solid var(--color-line);
+  }
+}
+
+/* Respect the OS setting and the in-app toggle (Settings, Phase 7). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

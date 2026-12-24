@@ -1,0 +1,40 @@
+{
+  "name": "chitchain-contracts",
+  "version": "1.0.0",
+  "description": "ChitChain smart contracts",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "coverage": "hardhat coverage",
+    "size": "hardhat run scripts/size.ts",
+    "gas": "cross-env REPORT_GAS=1 GAS_REPORT_FILE=gas-report.txt hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "seed:local": "hardhat run scripts/seed-demo.ts --network localhost",
+    "deploy:amoy": "hardhat run scripts/deploy.ts --network amoy",
+    "verify:amoy": "hardhat run scripts/verify.ts --network amoy",
+    "seed:amoy": "hardhat run scripts/seed-demo.ts --network amoy",
+    "status:amoy": "hardhat run scripts/status.ts --network amoy",
+    "export": "hardhat run scripts/export-abis.ts",
+    "wallets": "hardhat run scripts/new-wallets.ts"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@types/chai": "^4.3.20",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.8",
+    "chai": "^4.5.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.30.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.8.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.4.0",
+    "@openzeppelin/contracts-upgradeable": "5.4.0",
+    "solc": "0.8.24"
+  },
+  "private": true
+}
