@@ -21,14 +21,6 @@ ChitChain keeps the model and removes the trust:
 - **Defaults are handled automatically** through a fixed collateral waterfall.
 - **Every action is a public event**, browsable without a wallet.
 
-## Links
-
-| | |
-|---|---|
-| Live app | Not hosted for this submission. Run it locally in about five minutes ([setup](#setup)), or open it in **demo mode** with sample data |
-| Contracts on Polygon Amoy | Not deployed for this submission. The deploy, verify and seed scripts are ready: [docs/deploy-amoy.md](docs/deploy-amoy.md) |
-| Demo video | _add your video link here_ |
-
 ## Contents
 
 - [How it works](#how-it-works) · [Architecture](#architecture) · [Round lifecycle](#round-lifecycle) · [Money flow](#money-flow-and-the-worked-example)
