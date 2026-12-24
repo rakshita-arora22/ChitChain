@@ -1,6 +1,10 @@
 # ChitChain
 
-**Savings, without blind trust.** ChitChain is a chit fund (a rotating savings and credit association) that runs on smart contracts. Every contribution, sealed-bid auction, default recovery and payout is enforced by code anyone can read, and the organizer has no power to touch members' money.
+**Savings, without blind trust.**
+
+ChitChain is a blockchain-powered chit fund platform that brings transparency, security and automation to traditional rotating savings systems. Built using Solidity smart contracts, it automates member contributions, sealed-bid auctions, winner selection, dividend distribution and default recovery.
+
+Unlike traditional chit funds, where members depend on a central organizer to manage their money, ChitChain enforces predefined financial rules through independent smart contracts. Organizers cannot arbitrarily access member funds, manipulate auction outcomes or modify group rules after creation. Every transaction is recorded on-chain and independently verifiable.
 
 Built for the **IIT Hyderabad Elan & nVision 2027** online blockchain hackathon.
 
@@ -8,7 +12,7 @@ Built for the **IIT Hyderabad Elan & nVision 2027** online blockchain hackathon.
 
 ## The problem
 
-Chit funds are how millions of Indian households save and borrow: N people each pay into a pot every month, and each month one of them takes the pot early by bidding a discount; the discount is shared by everyone else. The model works, but everything depends on one person. The foreman holds the money, runs an auction nobody can check, decides what happens when someone stops paying, and keeps the only ledger. When a foreman disappears or rigs bids, members lose their savings.
+Chit funds are how millions of Indian households save and borrow: N people each pay into a pot every month, and each month, one member receives the pot by bidding a discount. The net discount, after deducting the organizer's commission, is distributed equally among all members, including the winner. The model works, but everything depends on one person. The foreman holds the money, runs an auction nobody can check, decides what happens when someone stops paying, and keeps the only ledger. When a foreman disappears or rigs bids, members lose their savings.
 
 ChitChain keeps the model and removes the trust:
 
