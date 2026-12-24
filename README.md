@@ -316,7 +316,8 @@ chitchain/
 - **A subgraph indexer** for history, replacing in-browser log scans.
 - **A mobile-first PWA** with deadline push notifications.
 
-## Video link: https://drive.google.com/drive/folders/13MFR_RayqMrNqE8yY4xr4wRyglNrLRYZ
+## Video link: 
+https://drive.google.com/drive/folders/13MFR_RayqMrNqE8yY4xr4wRyglNrLRYZ
 ## License
 
 
