@@ -18,7 +18,7 @@
 import { ethers, network } from "hardhat";
 import type { Signer } from "ethers";
 import { LOCAL_NETWORKS, readDeployment, writeDeployment } from "./lib/deployments";
-import { DEMO_DURATIONS, demoGroupConfig, usdc } from "./lib/demo-preset";
+import { demoGroupConfig, seedDurations, usdc } from "./lib/demo-preset";
 
 function explorer(addr: string) {
   return network.name === "amoy" ? `https://amoy.polygonscan.com/address/${addr}` : addr;
@@ -110,7 +110,7 @@ function printGuide(p: {
   members: number;
   state: Awaited<ReturnType<import("../typechain-types").ChitGroup["getState"]>>;
 }) {
-  const t = DEMO_DURATIONS;
+  const t = seedDurations();
   const line = "─".repeat(72);
   const fmt = (ts: bigint) => new Date(Number(ts) * 1000).toLocaleTimeString();
   console.log(`\n${line}\nDEMO READY: ${explorer(p.groupAddr)}\n${line}`);

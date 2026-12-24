@@ -74,3 +74,6 @@ goes into the README's "Design decisions" section in Phase 7.
 38. **Settings**: demo mode, reduce motion (in addition to the OS setting), a custom read-only RPC URL, and clearing saved reveal keys behind a confirmation that explains the risk.
 39. **Accessibility**: solid buttons use a darker violet (#7350ea, 5.2:1 with white text) while #9875ff stays the accent; small "subtle" text was lightened to #8a8cab (≥ 4.5:1 on both backgrounds). Landing-page Lighthouse accessibility: 100.
 40. **App screens load lazily**, so the landing page doesn't download chart code (landing Lighthouse performance 63 → 80).
+
+41. **Local chain clock.** `dev-scenario` uses `evm_increaseTime` to jump into the commit phase, which leaves the local chain ahead of the wall clock. An idle chain's latest block can't show that jump, so the app reads the **pending** block on Hardhat Local, both for its countdown clock and for time-dependent views (`amountDue`, `isEligibleToBid`). Without this the app could show the commit phase while transactions were already executing in the reveal phase.
+42. **`SEED_SLOW=1`** seeds Demo Circle with 13-minute rounds for practice runs; the default 3-minute preset is kept for the video.

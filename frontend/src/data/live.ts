@@ -1,5 +1,6 @@
 import { Contract, getAddress } from "ethers";
 import { ABIS, DEPLOYMENT, INTERFACES } from "../config/contracts";
+import { TIME_READ } from "../config/chains";
 import type { GroupStatus, Phase } from "../lib/phase";
 import { indexEvents } from "../web3/indexer";
 import { withRead } from "../web3/provider";
@@ -188,9 +189,9 @@ export class LiveDataSource implements ChitDataSource {
         g.isMember(account),
         g.organizer(),
         g.isInvited(account),
-        g.amountDue(account),
+        g.amountDue(account, TIME_READ),
         g.withdrawable(account),
-        g.isEligibleToBid(account),
+        g.isEligibleToBid(account, TIME_READ),
         g.currentRound(),
       ]);
       const tokenAddr = DEPLOYMENT?.contracts.MockUSDC.address;

@@ -241,7 +241,7 @@ Everything above works unchanged on Amoy. See [docs/deploy-amoy.md](docs/deploy-
 
 ### Recording the demo video
 
-Seed with `SEED_START=0` (set it in `contracts/.env`) so the group waits for the organizer to press **Start**; `npm run seed:local` prints a suggested 3–5 minute script. One auction round on the demo preset takes 3 minutes.
+Seed with `SEED_START=0` (set it in `contracts/.env`) so the group waits for the organizer to press **Start**; `npm run seed:local` prints a suggested 3–5 minute script. One auction round on the demo preset takes 3 minutes. To practise without racing the clock, also set `SEED_SLOW=1`: rounds then take 13 minutes (5-minute contribution, 2-minute grace, 3-minute commit and reveal).
 
 ## Tests, coverage and gas
 

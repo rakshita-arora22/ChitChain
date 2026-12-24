@@ -78,3 +78,11 @@ export function addChainParams(c: ChainInfo = TARGET_CHAIN) {
     ...(c.explorer ? { blockExplorerUrls: [c.explorer] } : {}),
   };
 }
+
+/**
+ * Overrides for reads that depend on the current time (amount due, late or
+ * not). On the local Hardhat chain an idle "latest" block can be minutes old,
+ * so these read the pending block, which carries the timestamp the next
+ * transaction will get. Public chains produce blocks every few seconds.
+ */
+export const TIME_READ: { blockTag?: string } = TARGET_CHAIN.id === 31337 ? { blockTag: "pending" } : {};

@@ -3,6 +3,7 @@ import { ABIS, DEPLOYMENT, INTERFACES } from "../config/contracts";
 import type { GroupConfig } from "../data/types";
 import { formatUSDC } from "../lib/money";
 import { readProvider } from "./provider";
+import { TIME_READ } from "../config/chains";
 import type { TxRequest } from "./tx";
 
 /**
@@ -94,7 +95,7 @@ export function contributeTx(address: string, account: string, due: bigint, late
       token: tokenAddress(),
       spender: address,
       // Read fresh at send time: the due grows if grace starts while the dialog is open.
-      amount: async () => new Contract(address, ABIS.ChitGroup, readProvider()).amountDue(account) as Promise<bigint>,
+      amount: async () => new Contract(address, ABIS.ChitGroup, readProvider()).amountDue(account, TIME_READ) as Promise<bigint>,
     },
     send: (s) => group(address, s).contribute(),
     successTitle: "Contribution paid",
